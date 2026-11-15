@@ -1,153 +1,170 @@
+var IMG={"images/products/almond-bottle.webp": "images/products/almond-bottle.webp", "images/products/mustard-bottle.webp": "images/products/mustard-bottle.webp", "images/products/coconut-bottle.webp": "images/products/coconut-bottle.webp", "images/products/safflower-bottle.webp": "images/products/safflower-bottle.webp", "images/products/flaxseed-bottle.webp": "images/products/flaxseed-bottle.webp", "images/products/groundnut-bottle.webp": "images/products/groundnut-bottle.webp", "images/products/sesame-bottle.webp": "images/products/sesame-bottle.webp", "images/products/walnut-bottle.webp": "images/products/walnut-bottle.webp", "images/ingredients/mustard.webp": "images/ingredients/mustard.webp", "images/ingredients/walnut.webp": "images/ingredients/walnut.webp", "images/ingredients/flaxseed.webp": "images/ingredients/flaxseed.webp", "images/ingredients/coconut.webp": "images/ingredients/coconut.webp", "images/ingredients/sesame.webp": "images/ingredients/sesame.webp", "images/ingredients/almond.webp": "images/ingredients/almond.webp", "images/ingredients/safflower.webp": "images/ingredients/safflower.webp", "images/ingredients/groundnut.webp": "images/ingredients/groundnut.webp"};
+/* Purnabramha – scroll story, bottle carousel, product sheet, cart + WhatsApp checkout. No libraries. */
 (function(){
-var oils=[
- {
-  "n": "Coconut",
-  "c": "#f2ecd6",
-  "s": "1000 ml",
-  "i": "images/ingredients/coconut.webp",
-  "b": [
-   "images/products/coconut-bottle.webp"
-  ]
- },
- {
-  "n": "Groundnut",
-  "c": "#e0a93a",
-  "s": "1000 ml",
-  "i": "images/ingredients/groundnut.webp",
-  "b": [
-   "images/products/groundnut-bottle.webp"
-  ]
- },
- {
-  "n": "Almond",
-  "c": "#d9b27a",
-  "s": "50 ml",
-  "i": "images/ingredients/almond.webp",
-  "b": [
-   "images/products/almond-bottle.webp"
-  ]
- },
- {
-  "n": "Sesame",
-  "c": "#e6cf8a",
-  "s": "100 ml",
-  "i": "images/ingredients/sesame.webp",
-  "b": [
-   "images/products/sesame-bottle.webp"
-  ]
- },
- {
-  "n": "Mustard",
-  "c": "#c9a227",
-  "s": "200 ml",
-  "i": "images/ingredients/mustard.webp",
-  "b": [
-   "images/products/mustard-bottle.webp"
-  ]
- },
- {
-  "n": "Flaxseed",
-  "c": "#d9862a",
-  "s": "200 ml",
-  "i": "images/ingredients/flaxseed.webp",
-  "b": [
-   "images/products/flaxseed-bottle.webp"
-  ]
- },
- {
-  "n": "Safflower",
-  "c": "#e8742a",
-  "s": "1000 ml",
-  "i": "images/ingredients/safflower.webp",
-  "b": [
-   "images/products/safflower-bottle.webp"
-  ]
- },
- {
-  "n": "Walnut",
-  "c": "#b98c5a",
-  "s": "100 ml",
-  "i": "images/ingredients/walnut.webp",
-  "b": [
-   "images/products/walnut-bottle.webp"
-  ]
- }
-],IMG={"seal": "images/brand/seal.jpg", "logo": "images/brand/logo.webp", "banner": "images/brand/banner.jpg"};
-function wa(n,z){return "https://wa.me/919175592433?text="+encodeURIComponent("Hello Purnabramha, I would like to order "+n+" Oil ("+z+"). Please share the price and delivery details.")}
-var icart=document.getElementById("icart"),grid=document.getElementById("grid");
-document.getElementById("seal").src=IMG.seal;document.getElementById("logo").src=IMG.logo;document.getElementById("banner").src=IMG.banner;
-oils.forEach(function(o){var c=document.createElement("div");c.className="card";c.style.setProperty("--c",o.c);
-var p=document.createElement("div");p.className="pic";o.b.forEach(function(s){var m=new Image();m.src=s;m.alt=o.n+" oil bottle";p.appendChild(m)});
-var t=document.createElement("b");t.textContent="Cold Pressed "+o.n+" Oil";var z=document.createElement("span");z.textContent=o.s;
-var a=document.createElement("a");a.href=wa(o.n,o.s);a.target="_blank";a.rel="noopener";a.textContent="Add to cart";
-c.appendChild(p);c.appendChild(t);c.appendChild(z);c.appendChild(a);grid.appendChild(c)});
-var stage=document.getElementById("stage"),track=document.querySelector(".track"),nav=document.getElementById("nav"),
-iname=document.getElementById("iname"),isize=document.getElementById("isize"),
-reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,N=oils.length,cur=-1,els=[],btns=[],drops=[],tick=false;
-function mk(t,c){var e=document.createElement(t);e.className=c;return e}
-oils.forEach(function(o,i){
-var w=mk("div","word");w.textContent=o.n;w.style.color=o.c;w.setAttribute("aria-hidden","true");
-var g=mk("div","ing"),im=new Image();im.src=o.i;im.alt=o.n+" seeds";im.style.width="100%";g.appendChild(im);
-var b=mk("div","grp");o.b.forEach(function(s){var x=new Image();x.src=s;x.alt=o.n+" oil bottle";b.appendChild(x)});
-stage.insertBefore(w,stage.firstChild);stage.insertBefore(g,stage.firstChild);stage.insertBefore(b,stage.firstChild);
-els.push([w,g,b]);
-var n=mk("button","");n.type="button";n.textContent=o.n;
-n.addEventListener("click",function(){window.scrollTo({top:track.offsetTop+(i+.5)/N*(track.offsetHeight-innerHeight),behavior:reduce?"auto":"smooth"})});
-nav.appendChild(n);btns.push(n);
+"use strict";
+var D=window.PB,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 1. SCROLL STORY ---------- */
+var story=$("#story"),stage=$("#stage"),steps=$$(".step",story),N=steps.length,cur=-1,ticking=false;
+if(story&&!reduce){
+  root.classList.add("story-on");
+  var bar=$(".bar i",story);
+  var frame=function(){
+    ticking=false;
+    var r=story.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight);
+    var p=Math.min(Math.max(-r.top/span,0),.9999),f=p*N,i=Math.floor(f),l=f-i;
+    steps.forEach(function(s,j){
+      var v=j<i?1:(j>i?0:l);
+      if(s._v!==v){s._v=v;s.style.setProperty("--sp",v.toFixed(3))}
+      if(j===i&&cur!==i){}
+    });
+    if(cur!==i){cur=i;steps.forEach(function(s,j){s.classList.toggle("on",j===i)})}
+    stage.style.setProperty("--p",p.toFixed(3));
+  };
+  var req=function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+  addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("orientationchange",req);
+  frame();
+}else{steps.forEach(function(s){s.classList.add("on")})}
+
+/* ---------- 2. REVEALS + CAROUSEL ---------- */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2});
+  $$(".rv,.card").forEach(function(el){io.observe(el)});
+  var rail=$("#rail"),mid=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("mid",e.intersectionRatio>.75)})},{root:rail,threshold:[.75]});
+  $$(".card").forEach(function(c){mid.observe(c)});
+}else{$$(".rv,.card").forEach(function(el){el.classList.add("in")})}
+var railEl=$("#rail");
+function slide(d){var c=$(".card",railEl);railEl.scrollBy({left:d*(c.offsetWidth+16),behavior:reduce?"auto":"smooth"})}
+$("#prev").onclick=function(){slide(-1)};$("#next").onclick=function(){slide(1)};
+
+/* ---------- 3. HELPERS ---------- */
+function sz(ml){return ml>=1000?(ml/1000)+" L":ml+" ml"}
+function rs(n){return "₹"+n.toLocaleString("en-IN")}
+function price(id,ml){var s=D.oils[id].sizes.filter(function(x){return x.ml===ml})[0];return s?s.price:null}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var lockN=0;
+function openD(d){if(d.showModal){d.showModal()}else{d.setAttribute("open","")}root.classList.add("lock")}
+function closeD(d){if(d.close){d.close()}else{d.removeAttribute("open")}root.classList.remove("lock")}
+$$("dialog").forEach(function(d){
+  d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))closeD(d)});
+  d.addEventListener("close",function(){root.classList.remove("lock")});
 });
-for(var k=0;k<7;k++){var d=mk("i","drop");d.style.left=(8+k*13)+"%";stage.appendChild(d);drops.push(d)}
-var scene,camera,renderer,T=[];
-function init3(){
-renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;
-var c=renderer.domElement;c.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none";stage.appendChild(c);
-scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,0,14.9);
-scene.add(new THREE.AmbientLight(0xffffff,.95));
-var d=new THREE.DirectionalLight(0xffffff,.75);d.position.set(3,4,6);scene.add(d);
-var e=new THREE.DirectionalLight(0xffe2b0,.4);e.position.set(-4,1,-3);scene.add(e);
-size3();}
-function size3(){if(!renderer)return;var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-function bottle(i){return new Promise(function(res,rej){
-var im=new Image();im.onerror=rej;im.onload=function(){
-var W=im.width,H=im.height,cv=document.createElement("canvas");cv.width=W;cv.height=H;
-var g=cv.getContext("2d");g.drawImage(im,0,0);var px=g.getImageData(0,0,W,H).data,L=[],R=[],y,x,t,top=-1,bot=-1;
-for(y=0;y<H;y++){var l=-1,r=-1;for(x=0;x<W;x++){if(px[(y*W+x)*4+3]>128){if(l<0)l=x;r=x}}L[y]=l;R[y]=r;if(l>=0){if(top<0)top=y;bot=y}}
-var Hc=bot-top+1,TW=512,out=new Uint8ClampedArray(TW*Hc*4),ty;
-for(ty=0;ty<Hc;ty++){y=top+ty;var l2=L[y]<0?W/2-1:L[y],r2=R[y]<0?W/2+1:R[y],c=(l2+r2)/2,rad=(r2-l2)/2;
-for(t=0;t<TW;t++){var th=t/TW*Math.PI*2,sn=Math.sin(th),sx=Math.cos(th)>=0?c+rad*sn:c+rad*(sn<0?-.92:.92);
-sx=Math.max(0,Math.min(W-1,Math.round(sx)));var si=(y*W+sx)*4,oi=(ty*TW+t)*4;out[oi]=px[si];out[oi+1]=px[si+1];out[oi+2]=px[si+2];out[oi+3]=255}}
-var tc=document.createElement("canvas");tc.width=TW;tc.height=Hc;tc.getContext("2d").putImageData(new ImageData(out,TW,Hc),0,0);
-var tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
-var n=150,pts=[],k,k2=4/(Hc-1);
-for(k=0;k<n;k++){var yy=Math.round(bot-k*(Hc-1)/(n-1));pts.push(new THREE.Vector2(Math.max((R[yy]-L[yy])/2*k2,.02),(k/(n-1)-.5)*4))}
-var grp=new THREE.Group();
-grp.add(new THREE.Mesh(new THREE.LatheGeometry(pts,96),new THREE.MeshStandardMaterial({map:tex,roughness:.4,metalness:.02,side:THREE.DoubleSide})));
-function disk(row,yp,rx){var q=(row*W+Math.round((L[row]+R[row])/2))*4,m=new THREE.Mesh(new THREE.CircleGeometry(pts[rx].x,48),new THREE.MeshStandardMaterial({color:new THREE.Color(px[q]/255,px[q+1]/255,px[q+2]/255),roughness:.5}));m.rotation.x=yp>0?-Math.PI/2:Math.PI/2;m.position.y=yp;grp.add(m)}
-disk(top+2,2,n-1);disk(bot-2,-2,0);
-grp.position.y=.8;grp.visible=false;scene.add(grp);res(grp)};
-im.src=oils[i].b[0]})}
-function set(i){
-if(i===cur)return;cur=i;var o=oils[i];stage.style.setProperty("--oil",o.c);
-els.forEach(function(a,j){a[0].classList.toggle("on",j===i);a[1].classList.toggle("on",j===i);a[2].classList.toggle("on",j===i&&!oils[j].three)});
-T.forEach(function(m,j){if(m)m.visible=j===i});
-btns.forEach(function(b,j){b.setAttribute("aria-current",j===i);if(j===i)b.style.setProperty("--oil",o.c)});
-iname.textContent=o.n+" Oil";isize.textContent=o.s;icart.href=wa(o.n,o.s);
+
+/* ---------- 4. CART STATE ---------- */
+var cart=[],oid="PB-"+Date.now().toString(36).toUpperCase().slice(-6),cust={name:"",area:""};
+try{cart=JSON.parse(localStorage.getItem("pb_cart")||"[]").filter(function(i){return D.oils[i.id]&&i.qty>0});cust=JSON.parse(localStorage.getItem("pb_cust")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("pb_cart",JSON.stringify(cart))}catch(e){}}
+function count(){return cart.reduce(function(a,i){return a+i.qty},0)}
+function add(id,ml,q){
+  var f=cart.filter(function(i){return i.id===id&&i.ml===ml})[0];
+  if(f)f.qty=Math.min(f.qty+q,50);else cart.push({id:id,ml:ml,qty:q});
+  save();badge();var b=$("#cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
 }
-function frame(){
-tick=false;var r=track.getBoundingClientRect(),span=r.height-innerHeight;
-var p=Math.min(Math.max(-r.top/span,0),.999),i=Math.floor(p*N),l=p*N-i;
-set(i);
-if(T[i]){T[i].rotation.y=reduce?0:l*Math.PI*2;T[i].rotation.x=reduce?0:(l-.5)*.12;T[i].position.y=.8+(reduce?0:Math.sin(l*Math.PI)*.12)}
-if(renderer)renderer.render(scene,camera);
-if(!reduce){
-stage.style.setProperty("--rot",((l-.5)*10)+"deg");
-stage.style.setProperty("--ir",((l-.5)*36)+"deg");
-stage.style.setProperty("--bob",(Math.sin(l*Math.PI)*-16)+"px");
-drops.forEach(function(d,k){var q=(p*N*1.4+k/7)%1;d.style.top=(q*115-8)+"vh";d.style.opacity=.15+.6*Math.sin(q*Math.PI)});
-}}
-function on(){if(!tick){tick=true;requestAnimationFrame(frame)}}
-addEventListener("scroll",on,{passive:true});addEventListener("resize",on);
-set(0);frame();
-addEventListener("resize",size3);
-try{init3();Promise.all([0,1].map(function(i){return bottle(i).then(function(m){T[i]=m;oils[i].three=true})})).then(function(){cur=-1;frame()}).catch(function(){})}catch(e){}
+function badge(){$("#cartN").textContent=count()}
+function total(){var t=0,all=true;cart.forEach(function(i){var p=price(i.id,i.ml);if(p==null)all=false;else t+=p*i.qty});return all?t:null}
+function message(){
+  var L=["Hello Purnabramha! 🙏 I'd like to place an order:",""];
+  cart.forEach(function(i,k){var p=price(i.id,i.ml);L.push((k+1)+". "+D.oils[i.id].name+" Oil, "+sz(i.ml)+" x "+i.qty+(p!=null?" = "+rs(p*i.qty):""))});
+  var t=total();L.push("","Total: "+(t!=null?rs(t):"to be confirmed"));
+  if(cust.name)L.push("Name: "+cust.name);if(cust.area)L.push("Delivery area / pincode: "+cust.area);
+  L.push("Order ID: "+oid,"","Please confirm availability and the delivery date.");return L.join("\n");
+}
+function waUrl(msg){return "https://wa.me/"+D.wa+(msg?"?text="+encodeURIComponent(msg):"")}
+$("#waLink").href=waUrl("Hello Purnabramha! I have a question about your oils.");
+
+/* ---------- 5. PRODUCT SHEET ---------- */
+var sheet=$("#sheet"),pd=$("#pd");
+function openProduct(id){
+  var o=D.oils[id],sel=o.sizes[0].ml,q=1;
+  pd.innerHTML="";pd.style.setProperty("--c",o.color);
+  var vis=el("div","vis");vis.style.setProperty("--c",o.color);
+  vis.innerHTML='<img class="b" src="'+IMG["images/products/"+id+"-bottle.webp"]+'" alt="'+o.name+' oil bottle" width="238" height="760"><img class="s" src="'+IMG["images/ingredients/"+id+".webp"]+'" alt="'+o.name+' seeds" width="720" height="503">';
+  var h=el("h3",null,o.name+" Oil"),mr=el("p","mr",o.mr);mr.lang="mr";
+  var d=el("p",null,o.desc),ch=el("div","chips",o.uses.map(function(u){return "<span>"+u+"</span>"}).join(""));
+  var fs=el("fieldset","sizes");fs.innerHTML="<legend>Choose a size</legend>";
+  o.sizes.forEach(function(s,k){
+    var l=el("label");l.innerHTML='<input type="radio" name="sz" value="'+s.ml+'"'+(k===0?" checked":"")+'><span>'+sz(s.ml)+'<small>'+(s.price!=null?rs(s.price):"Price on WhatsApp")+'</small></span>';
+    l.firstChild.onchange=function(){sel=s.ml;upd()};fs.appendChild(l)});
+  var buy=el("div","buy"),qty=el("div","qty",'<button type="button" aria-label="Less">−</button><b aria-live="polite">1</b><button type="button" aria-label="More">+</button>'),btn=el("button","btn",""),
+      qb=$$("button",qty),qn=$("b",qty);btn.type="button";
+  function upd(){qn.textContent=q;var p=price(id,sel);btn.textContent="Add to cart"+(p!=null?" · "+rs(p*q):"")}
+  qb[0].onclick=function(){q=Math.max(1,q-1);upd()};qb[1].onclick=function(){q=Math.min(20,q+1);upd()};
+  btn.onclick=function(){add(id,sel,q);closeD(sheet);toast(q+" × "+o.name+" Oil, "+sz(sel)+" added")};
+  upd();buy.appendChild(qty);buy.appendChild(btn);
+  [vis,h,mr,d,ch,fs,buy].forEach(function(n){pd.appendChild(n)});
+  openD(sheet);var f=$("input:checked",sheet);if(f)f.focus({preventScroll:true});
+}
+$$(".card").forEach(function(c){c.addEventListener("click",function(){openProduct(c.dataset.oil)})});
+
+/* ---------- 6. CART DRAWER ---------- */
+var cdlg=$("#cartDlg"),cin=$("#cartIn");
+function renderCart(){
+  cin.innerHTML="";cin.appendChild(el("h3",null,"Your cart"));
+  if(!cart.length){cin.appendChild(el("p","empty","Your cart is empty. Pick an oil to start."));var b=el("button","btn full","Browse oils");b.type="button";b.onclick=function(){closeD(cdlg);location.hash="#oils"};cin.appendChild(b);return}
+  var ul=el("ul","items");
+  cart.forEach(function(i,k){
+    var o=D.oils[i.id],p=price(i.id,i.ml),li=el("li");
+    li.innerHTML='<img src="'+IMG["images/products/"+i.id+"-bottle.webp"]+'" alt="" width="40" height="62"><div><b>'+o.name+' Oil</b><small>'+sz(i.ml)+(p!=null?" · "+rs(p):"")+'</small></div><div class="rt"><div class="qty"><button type="button" aria-label="Less">−</button><b>'+i.qty+'</b><button type="button" aria-label="More">+</button></div><button class="rm" type="button">Remove</button></div>';
+    var bs=$$(".qty button",li);
+    bs[0].onclick=function(){i.qty--;if(i.qty<1)cart.splice(k,1);save();badge();renderCart()};
+    bs[1].onclick=function(){i.qty=Math.min(50,i.qty+1);save();badge();renderCart()};
+    $(".rm",li).onclick=function(){cart.splice(k,1);save();badge();renderCart()};
+    ul.appendChild(li)});
+  cin.appendChild(ul);
+  var f=el("div",null,'<label>Your name (optional)<input id="cName" autocomplete="name" value=""></label><label>Delivery area / pincode (optional)<input id="cArea" autocomplete="postal-code" value=""></label>');
+  f.style.display="grid";f.style.gap="10px";cin.appendChild(f);
+  $("#cName").value=cust.name||"";$("#cArea").value=cust.area||"";
+  var t=total(),tot=el("div","tot","<span>Total</span><span>"+(t!=null?rs(t):"To be confirmed")+"</span>");cin.appendChild(tot);
+  var a=el("a","btn wa full","Order on WhatsApp");a.target="_blank";a.rel="noopener";cin.appendChild(a);
+  cin.appendChild(el("p","note","This opens WhatsApp with your order ready to send. We confirm availability, price and delivery date there."));
+  function link(){cust.name=$("#cName").value.trim();cust.area=$("#cArea").value.trim();try{localStorage.setItem("pb_cust",JSON.stringify(cust))}catch(e){}a.href=waUrl(message())}
+  $("#cName").oninput=link;$("#cArea").oninput=link;link();
+}
+$("#cartBtn").onclick=function(){renderCart();openD(cdlg)};
+
+
+/* ---------- 6b. SECTION 2: OIL SHOWCASE ---------- */
+(function(){
+  var sec=$("#showcase"),st=$("#sstage");if(!sec||reduce)return;
+  var ids=D.order,M=ids.length,cur=-1,tk=false,layers=[],btns=[],drops=[],nm=$("#sname"),zs=$("#ssize"),buy=$("#sbuy"),nv=$("#snav");
+  function P(id){return ''+IMG["images/products/"+id+"-bottle.webp"]+''}
+  function S(id){return ''+IMG["images/ingredients/"+id+".webp"]+''}
+  ids.forEach(function(id,i){
+    var o=D.oils[id],w=el("div","sword",o.name),g=el("div","sing"),b=el("div","sgrp");
+    w.style.color=o.color;w.setAttribute("aria-hidden","true");
+    g.innerHTML='<img src="'+S(id)+'" alt="" width="720" height="503" loading="lazy">';
+    b.innerHTML='<img src="'+P(id)+'" alt="'+o.name+' oil bottle" width="238" height="760" loading="lazy">';
+    st.insertBefore(w,st.firstChild);st.insertBefore(g,st.firstChild);st.insertBefore(b,st.firstChild);layers.push([w,g,b]);
+    var n=el("button",null,o.name);n.type="button";
+    n.onclick=function(){var r=sec.getBoundingClientRect(),top=scrollY+r.top;scrollTo({top:top+(i+.5)/M*(sec.offsetHeight-innerHeight),behavior:reduce?"auto":"smooth"})};
+    nv.appendChild(n);btns.push(n)});
+  for(var k=0;k<7;k++){var d=el("i","sdrop");d.style.left=(8+k*13)+"%";st.appendChild(d);drops.push(d)}
+  function set(i){
+    if(i===cur)return;cur=i;var id=ids[i],o=D.oils[id];st.style.setProperty("--oil",o.color);
+    layers.forEach(function(a,j){a.forEach(function(e){e.classList.toggle("on",j===i)})});
+    btns.forEach(function(b,j){b.setAttribute("aria-current",j===i)});var ab=btns[i];nv.scrollTo({left:ab.offsetLeft-nv.clientWidth/2+ab.offsetWidth/2,behavior:"auto"});
+    nm.textContent=o.name+" Oil";zs.textContent=o.sizes.map(function(s){return sz(s.ml)}).join("  ·  ");
+    buy.onclick=function(){openProduct(id)};
+  }
+  function fr(){
+    tk=false;var r=sec.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+    var span=Math.max(1,r.height-innerHeight),p=Math.min(Math.max(-r.top/span,0),.999),f=p*M,i=Math.floor(f),l=f-i;
+    set(i);
+    st.style.setProperty("--rot",((l-.5)*10)+"deg");st.style.setProperty("--ir",((l-.5)*36)+"deg");st.style.setProperty("--bob",(Math.sin(l*Math.PI)*-16)+"px");
+    drops.forEach(function(d,k){var q=(p*M*1.4+k/7)%1;d.style.top=(q*115-8)+"vh";d.style.opacity=.1+.5*Math.sin(q*Math.PI)});
+  }
+  function rq(){if(!tk){tk=true;requestAnimationFrame(fr)}}
+  addEventListener("scroll",rq,{passive:true});addEventListener("resize",rq);set(0);fr();
+})();
+
+/* ---------- 7. TOAST + MUSIC ---------- */
+var tt,toastEl=$("#toast");
+function toast(m){$("#toastT").textContent=m;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show")},3800)}
+$("#toastB").onclick=function(){toastEl.classList.remove("show");$("#cartBtn").click()};
+var mb=$("#music"),au=$("#bgm");
+if(D.music){mb.classList.add("show");mb.onclick=function(){
+  if(au.paused){au.play().then(function(){mb.setAttribute("aria-pressed","true");mb.style.background="var(--gold)"}).catch(function(){})}
+  else{au.pause();mb.setAttribute("aria-pressed","false");mb.style.background=""}}}
+badge();
 })();
