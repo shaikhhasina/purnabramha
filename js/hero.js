@@ -7,7 +7,7 @@ if(pre){var im=document.querySelector(".brand img");if(im)pre.querySelector("img
 [].forEach.call(document.querySelectorAll(".story .step .no"),function(n,i){n.textContent=("0"+(i+1)).slice(-2)});
 var g=D.oils.groundnut,ml=g.sizes[1].ml,chips=document.getElementById("hxChips"),wa=document.getElementById("hxWa");
 function sz(m){return m>=1000?(m/1000)+" L":m+" ml"}
-function link(){wa.href="https://wa.me/"+D.wa+"?text="+encodeURIComponent("Hello Purnabramha! I'd like to order Groundnut Oil, "+sz(ml)+".");wa.textContent="Order "+sz(ml)+" on WhatsApp"}
+function link(){wa.href="https://wa.me/"+D.wa+"?text="+encodeURIComponent("Hello Purnabramha! I'd like to order Groundnut Oil, "+sz(ml)+".");wa.querySelector("span").textContent="Order "+sz(ml)+" on WhatsApp"}
 g.sizes.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="hx-chip";b.textContent=sz(s.ml);b.setAttribute("aria-pressed",s.ml===ml?"true":"false");
  b.onclick=function(){ml=s.ml;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});link()};chips.appendChild(b)});
 link();
@@ -20,9 +20,12 @@ var tabs=[].slice.call(document.querySelectorAll(".tabs a")),secs=tabs.map(funct
 function frame(force){
  tk=false;var r=hx.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=force?1:cl(-r.top/span),W=innerWidth,H=innerHeight,d=W>=800;
  var t=ease(cl(p/.7)),mv=ease(cl(p/.8)),f=cl(p/.35),pa=cl((p-.45)/.3);
- hx.style.backgroundColor=mix(A,B,t);hx.style.color=mix(C0,C1,t);
+ hx.style.backgroundColor=mix(A,B,t);hx.style.setProperty("--bgo",1-t);bt.style.setProperty("--cap",ease(cl((p-.1)/.3)));hx.style.color=mix(C0,C1,t);
  [].forEach.call(fade,function(e){e.style.opacity=1-f});hd.style.transform="translateY("+(-50*f)+"px)";
- bt.style.transform=d?"translateX("+(mv*W*.26)+"px) rotate("+(-4*mv)+"deg) scale("+(1+.08*mv)+")":"translateY("+(-mv*H*.1)+"px) scale("+(1-.15*mv)+")";
+ hx.style.setProperty("--sc",t);
+ if(d){var bh=bt.offsetHeight||1,tg=Math.max(bh,Math.min(H*.8,900,(.701*W-pn.offsetWidth+20)/.847)),s=1+(tg/bh-1)*mv;bt.style.transformOrigin="50% 100%";
+  bt.style.transform="translate("+(mv*W*.246)+"px,"+(-mv*H*.05)+"px) scale("+s+")"}
+ else{bt.style.transformOrigin="50% 50%";bt.style.transform="translateY("+(-mv*H*.1)+"px) scale("+(1-.15*mv)+")"}
  pods.style.opacity=pa;
  pn.style.opacity=pa;pn.style.transform="translateY("+((1-pa)*40)+"px)";pn.style.pointerEvents=pa>.5?"auto":"none";
  root.classList.toggle("hx-on",r.bottom>60);
